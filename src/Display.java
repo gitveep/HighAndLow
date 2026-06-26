@@ -108,17 +108,19 @@ public class Display implements ActionListener {
     }
 
     // HIGHかLOWが選択されたときのイベント
-    public void actionPerformed(ActionEvent event) {
-        String command = event.getActionCommand(); // アクションコマンド(どのボタンが押されたか)
+    public void actionPerformed(ActionEvent e) {
+        String command = e.getActionCommand(); // アクションコマンド(どのボタンが押されたか)
         int parentNo = parentPlayer.getNo(); // 親カードの数字
         int childSuit = childPlayer.getSuit(); // 子カードのマーク
         int childNo = childPlayer.getNo(); // 子カードの数字
 
         // 子のカードをオープン
+        display.setVisible(false);
         childSuitLabel.setBackground(Color.WHITE); // マークの背景色
         childSuitLabel.setIcon(getSuitIcon(childSuit)); // マークの表示データ
         childNoLabel.setBackground(Color.WHITE); // 数字の背景色
         childNoLabel.setText(getNoString(childNo)); // 数字の表示データ
+        display.setVisible(true);
 
         // 押されたボタンに応じた処理を行う
         if (command.equals("HIGH")) { // HIGHボタンが押された時の処理
@@ -191,19 +193,19 @@ public class Display implements ActionListener {
         // マークに応じた画像を読み込んでリターンする
         switch (suit) {
             case 0: // スペード
-                icon = new ImageIcon("./src/game/highandlow/img/spade.jpg");
+                icon = new ImageIcon("src/resources/img/spade.jpg");
                 return icon;
 
             case 1: // ハート
-                icon = new ImageIcon("./src/game/highandlow/img/heart.jpg");
+                icon = new ImageIcon("src/resources/img/heart.jpg");
                 return icon;
 
             case 2: // ダイヤ
-                icon = new ImageIcon("./src/game/highandlow/img/diamond.jpg");
+                icon = new ImageIcon("src/resources/img/diamond.jpg");
                 return icon;
 
             case 3: // クラブ
-                icon = new ImageIcon("./src/game/highandlow/img/clover.jpg");
+                icon = new ImageIcon("src/resources/img/clover.jpg");
                 return icon;
 
             default: // マークが不正の場合
